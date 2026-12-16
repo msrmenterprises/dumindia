@@ -1,7 +1,7 @@
 # Dumindia Website Upgrade Plan
 
 **Status:** Proposal and execution guide. No application code or production configuration has been changed.
-**Updated:** 20 October 2026
+**Updated:** 15 December 2026
 **Owner / maintainer:** one person (the owner-administrator)
 **Stack:** Laravel + Filament (admin) + Spatie Media Library, Bootstrap 5.3 public site, GoDaddy cPanel hosting
 
@@ -535,3 +535,148 @@ Revisit only if a real need appears:
 - All must-keep URLs return 200 or a 301; registration, payment and email flows are verified.
 - Deployment, backup, restore and rollback are documented in `RUNBOOK.md` and tested.
 - Legacy code is archived and the old database password is rotated.
+
+---
+
+# PART D. KEEPING DUM 2027 MOVING DURING THE MIGRATION
+
+This addendum sets the operating plan for delivering DUM 2027 while the shared edition application is built. It supplements Parts A–C; it does not pause 2027 planning or require the live site to move before the replacement is ready.
+
+## 16. Operating rules
+
+1. **Keep the production site stable.** The existing site remains live until a migrated page passes its staging checks and has an approved rollback path.
+2. **Give 2027 one source of truth at a time.** Before the CMS cutover, 2027 content lives in one isolated legacy working copy. After cutover, it is edited only in the CMS. Do not maintain the same agenda, speaker, partner, or page text in both places.
+3. **Keep code shared and content edition-specific.** Fixes to shared templates should be made once in the new application. Names, dates, speaker details, links, and logos belong to an edition's records and assets.
+4. **Make changes small and reversible.** Release by page family, keep old PHP URLs working, and do not remove legacy files during the transition.
+5. **Separate a 2027 content update from a platform release.** A copy or content import must not silently deploy a change to the live site.
+
+## 17. Two workstreams with a single handoff
+
+### Workstream A — deliver DUM 2027
+
+The 2027 editorial and event work continues on its own schedule. The existing root site remains the production reference for the current edition. When 2027 page work starts, make one isolated `dumindia2027` legacy working copy (or an equivalent private staging checkout) and designate it as the sole pre-CMS source for 2027. Do not expose it publicly until the normal content approval and release checks pass.
+
+Use that working copy to prepare 2027 page text, agenda, participant lists, registrations, links, and assets. Track unresolved content in a simple editorial checklist with an owner and due date. Keep media in year-specific locations such as `images/2027/`, and record a short inventory of each page's files and outgoing links. Do not copy the 2026 archive again as a new starting point; make the 2027 working copy once and keep updating that copy until the handoff.
+
+Continue ordinary content work even if a platform phase is delayed. During this bridge period, publish approved 2027 changes through the established production process only after review. The legacy working copy is not a second production site and is not an additional permanent architecture.
+
+### Workstream B — build the shared edition application
+
+Build the Laravel application in a separate project and staging environment. Use 2026 as the first pilot edition because its content is available in the current site and a separate 2026 snapshot now exists; import it as historical or closed content as appropriate. Build the edition, page, asset, organization, placement, speaker, and agenda workflows described in this plan. Use 2027 as the first live-edition rehearsal only after the pilot workflows and URL handling are proven.
+
+The CMS should not become a second content source while Workstream A is active. It can be built, tested, and populated with the 2026 pilot in parallel. Import 2027 from the designated legacy source at a planned handoff, then stop editing its legacy content.
+
+## 18. Delivery sequence and decision gates
+
+### Gate 0 — establish a safe baseline
+
+- Confirm the current production document root, deployment method, host/PHP version, database access, and staging options. Treat the hosting details in the earlier proposal as unconfirmed until checked.
+- Confirm the existing Git repository is the source-control home for the legacy project. Commit or otherwise safely preserve the current state before substantial edits; never include credentials, `.env` files, or production database dumps.
+- Record a verified backup and restore procedure for the site files and database. Confirm who can approve a production release and what notice is needed.
+- Inventory the recently created `dumindia2026` snapshot. Treat it as a frozen reference copy; do not continue maintaining it alongside the active source.
+- If 2027 implementation is already underway, identify its current working location and make that the one designated pre-CMS source. If not, create the isolated 2027 working copy from the reviewed current baseline when the first 2027 page changes are ready.
+
+**Gate:** production can be restored, the current 2026 reference is identifiable, and every 2027 editor knows which working copy is authoritative.
+
+### Gate 1 — define and start 2027 without waiting for the CMS
+
+- Create a 2027 page checklist from the current expected site map: home, about, key themes/objectives, agenda, speakers, partners, exhibitors, utilities, presentations, registration, venue/logistics, contact, and post-event content as applicable.
+- For each page, classify it as shared layout, edition data, uploaded asset, or custom behavior. This becomes the import checklist later.
+- Keep the 2027 working copy isolated from the production root. Add an obvious internal note identifying it as a staging/working copy, and prevent search indexing if it is hosted.
+- Store 2027 documents and images in clear year-specific folders. Maintain filenames and a small asset inventory; avoid replacing the 2026 files or reusing a path whose contents may later change.
+- Review each outgoing URL, form destination, mail recipient, and registration/payment behavior before any public launch.
+
+**Gate:** 2027 pages can continue to be authored and reviewed, and the live 2026 site has not been changed by that work.
+
+### Gate 2 — establish the CMS foundation and import contract
+
+- Verify framework and admin package versions against the actual hosting PHP and database versions before installation. Keep this new application separate from the legacy PHP root.
+- Confirm the normalized data model, storage policy, authentication, backup policy, and legacy URL map before importing content.
+- Define an import manifest for each edition: source page, source asset path, target record type, import status, reviewer, and exceptions. Imports must be repeatable and produce a report; rerunning an import must not duplicate records.
+- Move secrets into environment configuration. Rotate the exposed legacy database credential with a coordinated change so the active legacy site does not lose service; do not copy the legacy connection file into the new project.
+- Build the CMS on staging with seeded test data and the 2026 pilot. Do not use the 2027 event database or production registration records as test fixtures.
+
+**Gate:** admin access, database migrations, media upload/reuse, edition duplication, draft preview, and restore are proven on staging.
+
+### Gate 3 — validate the 2026 pilot and shared page families
+
+- Import one representative page family at a time, starting with partners and speakers as the existing plan specifies. Validate the 2026 content against the frozen source and reconcile counts, image paths, links, ordering, and page titles.
+- Add agenda and static content pages after the first data-driven components are stable. Keep forms and payment-related workflows on the legacy implementation during this gate.
+- Test the same templates against both a closed edition and a draft edition. Confirm changing a draft does not change a published edition, and replacing a shared organization logo follows the agreed reuse policy.
+- Produce an approved URL map for current root URLs and year-folder URLs. Verify each route returns the intended page or a deliberate redirect.
+
+**Gate:** 2026 pages render correctly from the shared templates, URLs are mapped, and rollback has been rehearsed on staging.
+
+### Gate 4 — hand 2027 from legacy authoring to the CMS
+
+Choose a handoff date when the 2027 content import is ready. Avoid a long freeze: announce a short content freeze for the pages being imported, take a fresh backup, and record a timestamped copy of the 2027 source. Import pages and assets from the manifest, then compare each imported page to the frozen legacy version.
+
+If a critical content change arrives during the freeze, record it in the 2027 checklist and apply it once in the CMS after that page is imported. Do not patch the frozen source and CMS in parallel. If the import fails its checks, resume legacy authoring from the designated source and reschedule the handoff; do not publish a partial CMS page.
+
+After handoff, the CMS is the only place to update 2027 content. Keep the 2027 legacy copy read-only as a rollback/reference package until the new page has been stable through the agreed monitoring period.
+
+**Gate:** the 2027 page owner signs off the imported content, media, and links; the editor can make a change in the CMS; rollback to the legacy page has been demonstrated.
+
+### Gate 5 — release gradually, preserve URLs, and monitor
+
+- Deploy the new application to staging and then production using a versioned release. Do not use the legacy `.cpanel.yml` wildcard copy process for the Laravel app.
+- Route only the approved page family to the new application. Keep routes for all other pages on the current site. Prefer explicit rewrite rules or a documented front controller map, ordered so existing unaffected static files continue to work.
+- Start with low-risk public content. Migrate the 2027 home/agenda/partners/speakers page families as they pass approval. Migrate registration, payment callbacks, and email flows last, with provider test-mode verification.
+- Check desktop and mobile layout, page status, images, forms, access logs, application logs, and analytics/SEO coverage after each release. Record defects and rollback decisions in the release log.
+- Keep the previous release and legacy PHP pages available until the new route has passed the monitoring window. Roll back by switching the route, not deleting content or database rows.
+
+**Gate:** each page returns the expected status, old public URLs still resolve, no high-severity content or form issue is open, and the release owner approves proceeding to the next page family.
+
+## 19. Change and content controls during the overlap
+
+Use this decision rule for every requested change:
+
+| Change | Before 2027 handoff | After 2027 handoff |
+|---|---|---|
+| Event dates, venue, speaker, partner, logo placement, agenda text | Update only the designated 2027 legacy source | Update only the 2027 CMS edition |
+| Shared design/template defect | Record once and implement in the shared application; apply a minimal legacy fix only if needed for a currently live page | Fix the shared application and release through staging |
+| 2026 historical correction | Correct the frozen 2026 reference only if it is an approved erratum; record the change | Correct the 2026 edition in the CMS with an audit entry |
+| Registration/payment behavior | Leave on the proven legacy flow until its separate migration gate | Migrate only after sandbox and end-to-end checks pass |
+| Uploaded files | Keep in the designated edition asset area and manifest | Upload to the media library and link to the edition records |
+
+Maintain a brief change log with date, page/edition, requested change, source of truth, reviewer, and release status. It should make it obvious whether an update is still in the legacy source, imported into staging, or published in production.
+
+## 20. Parallel-work risks and controls
+
+| Risk | Control |
+|---|---|
+| A 2027 change is made in both the legacy copy and CMS | One source-of-truth rule; an announced handoff; CMS becomes authoritative only after import sign-off |
+| 2027 work disrupts the public 2026 site | Keep the production root stable; author in an isolated copy/staging checkout; deploy only approved changes |
+| A 2026 archive snapshot is mistaken for the source | Mark it frozen, keep it as reference, and do not use it to start another maintained copy |
+| A page is imported while it is changing | Short, page-scoped freeze; timestamped backup; import manifest; post-import comparison |
+| Old URLs or search traffic are lost | URL inventory, explicit route/redirect mapping, status checks, and log monitoring |
+| Database credentials are exposed or rotated unsafely | Keep secrets out of Git; coordinate rotation with the live legacy site; use a least-privilege app account |
+| Platform work delays 2027 content | Separate workstreams and gates; continue approved legacy authoring until the CMS handoff is ready |
+| A partial rollout creates mismatched navigation or assets | Release page families coherently; use shared navigation rules; verify links and assets at each route boundary |
+
+## 21. 2027 launch readiness checklist
+
+- [ ] The edition is complete in the CMS and has `draft` status until approval.
+- [ ] Agenda, speakers, partners, participants, documents, links, venue, dates, and contact details are reviewed by the content owner.
+- [ ] The final 2027 content is not being edited in the legacy source after handoff.
+- [ ] All must-keep legacy URLs have a tested route or redirect.
+- [ ] Registration and payment flows have passed end-to-end testing, or deliberately remain on the legacy flow with a verified return path.
+- [ ] A production backup and tested route rollback are ready.
+- [ ] The 2027 release has been checked on phone and desktop, and logs are clear of new errors.
+- [ ] Search indexing/canonical URLs point to the intended 2027 pages; staging is not indexable.
+- [ ] The release owner approves launch and the monitoring period has an assigned owner.
+
+## 22. Updated working decisions
+
+**Decided for the overlap period**
+- The live legacy site stays in service while the new application is built and validated.
+- 2027 content continues in one isolated legacy working source until a planned CMS handoff.
+- The new CMS is built and piloted independently; no dual editing of an edition.
+- The existing `dumindia2026` folder is a frozen reference snapshot, not the template for another permanent copy.
+- Production migration happens by approved page family with explicit route-based rollback.
+
+**Still to confirm before starting the platform build**
+1. The current 2027 working location and who approves the content handoff.
+2. Actual hosting, PHP, MySQL/MariaDB, SSH, staging, backup, and deployment capabilities.
+3. Which 2027 forms, payment callbacks, and external integrations must remain on the legacy system for launch.
+4. The final canonical URL and redirect policy for each historical page.

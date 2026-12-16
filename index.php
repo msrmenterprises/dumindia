@@ -8,8 +8,7 @@
 
 	<!-- <h1>Distribution <br><span class="k_greencolor">Utility Meet</span></h1> -->
 
-	<br><br>
-
+	<img src="images/2027/HD.jpg" class="img-responsive" alt="Distribution Utility Meet 2027, 14–15 October, Gujarat, India" style="width: 100%;">
 
 
 	<!-- <ul style="position: relative;top: 229px;">

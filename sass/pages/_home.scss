@@ -102,14 +102,12 @@ body{
 
 .k_slider
 {
-	// background:url('../images/k_header_bg.jpg');
-	background: url("../images/2026/k_header_bgnew.jpg");
-	padding:18% 10%;
-	background-size:cover;
+	background: none;
+	padding: 0;
 	text-align:center;
 	@media(max-width:769px)
 	{
-		padding:7% 2%;
+		padding: 0;
 	}
 	h1
 	{

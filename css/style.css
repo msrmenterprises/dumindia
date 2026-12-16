@@ -605,12 +605,14 @@ body {
           width: 100%; } }
 
 .k_slider {
-  background: none;
-  padding: 0;
+  /* background: url("../images/k_header_bg.jpg"); */
+  background: url("../images/2026/k_header_bgnewv4.jpeg?v=1");
+  padding: 18% 10%;
+  background-size: cover;
   text-align: center; }
   @media (max-width: 769px) {
     .k_slider {
-      padding: 0; } }
+      padding: 7% 2%; } }
   .k_slider h1 {
     color: #fff;
     font-size: 80px;

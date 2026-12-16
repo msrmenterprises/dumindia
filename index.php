@@ -783,8 +783,10 @@ Please contact  : <a href="mailto:Sneha@indiasmartgrid.org">Sneha@indiasmartgrid
 	        <li><a href="https://ioagpl.com/" target="_blank"><img src="images/Indian Oil-Adani Gas Pvt. Ltd.png">Indian Oil-Adani Gas Pvt Ltd.</a></li>
             <li><a href="https://energy.rajasthan.gov.in/jvvnl/#/home/dptHome" target="_blank"><img src="images/Jaipur Vidut Vitran Nigam Limited logo.png" style="height: 100px;">Jaipur Vidyut Vitran Nigam Limited</a></li>			
 			<li><a href="https://kseb.in/" target="_blank"><img src="images/kseb.jpg" style="height:100px;">Kerala State Electricity Board Ltd </a></li>
+			<li><a href="https://kpdcl.jk.gov.in/" target="_blank" rel="noopener noreferrer"><img src="images/KPDCL-Logo.png" alt="KPDCL logo">Kashmir Power Distribution Corporation Limited</a></li>
 			<li><a href="https://cescrajasthan.co.in/open.php" target="_blank"><img src="images/utilities2019/cescraja.png" style="height:100px;">Kota Distribution Company Ltd.</a></li>
 			<li><a href="https://www.mgvcl.com/" target="_blank"><img src="images/utilities2019/10. MGVCL logo.png" style="height:120px;">Madhya Gujarat Vij. Co. Ltd</a></li>
+			<li><a href="https://mepdcl.in/" target="_blank" rel="noopener noreferrer"><img src="images/MEPDCL-Logo.png" alt="MEPDCL logo">Meghalaya Power Distribution Corporation Ltd.</a></li>
 			<li><a href="https://portal.mpcz.in/web/" target="_blank" rel="noopener"><img src="images/utilities2019/12. MPMKVVCL logo.jpeg" style="height:155px;">MP Madhya Kshetra Vidyut Vitran Co. Ltd.</a></li>
 			<li><a href="" target="_blank"><img src="images/utilities2019/mahavitaran.png">MSEDCL</a></li>
 			<li><a href="https://www.mppmcl.com/" target="_blank"><img src="images/M.P. Power Management Company Limited.png" style="height:102px;">M.P. Power Management Company Limited</a></li>
